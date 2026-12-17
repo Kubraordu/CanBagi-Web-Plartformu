@@ -1,0 +1,612 @@
+/* CANBAĞI - GENEL STİL DOSYASI (mavi-beyaz tema, buzlu cam kartlar) */
+
+/* ---------- 1. RENKLER VE TEMEL AYARLAR ---------- */
+/* :root: sayfadaki bütün renkleri tek yerde toplar. Rengi değiştirmek için sadece burayı değiştirmen yeterli */
+:root {
+    --ana-renk: #1e5aa8;          /* ana mavi */
+    --koyu-renk: #12396b;         /* koyu lacivert */
+    --acik-renk: #eaf2fb;         /* çok açık mavi */
+    --kenar-rengi: #cfe0f3;       /* ince çizgiler */
+    --yazi-rengi: #1f2a37;        /* ana yazı rengi */
+    --soluk-yazi: #5b6b7f;        /* ikincil yazılar */
+    --basari-renk: #1b7f4b;       /* başarı mesajı (yeşil) */
+    --hata-renk: #c0392b;         /* hata mesajı (kırmızı) */
+    --uyari-renk: #e67e22;        /* acil ilan (turuncu) */
+    --cam-arka: rgba(255, 255, 255, 0.55);    /* buzlu cam kartın rengi */
+    --cam-kenar: rgba(255, 255, 255, 0.75);   /* buzlu cam kartın kenarı */
+    --cam-golge: 0 8px 28px rgba(18, 57, 107, 0.18);
+    --gecis: 0.25s ease;          /* bütün geçişlerin süresi */
+}
+
+* {
+    box-sizing: border-box;       /* kutu genişliği kenarlık ve boşluk dahil hesaplanır */
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--yazi-rengi);
+    /* mavi tonlarında geçişli arka plan */
+    background: linear-gradient(170deg, #4f86c1 0%, #9cc3e8 35%, #d9e9f8 62%, #7fb0e0 100%);
+    background-attachment: fixed;
+    background-color: #9cc3e8;    /* geçiş yüklenemezse ya da sayfa çok uzunsa yedek renk */
+}
+
+/* HTML'deki boşluk (<br>) ve yatay çizgi (<hr>) yerine CSS boşlukları kullanılır */
+body > br,
+main > br,
+body > hr {
+    display: none;
+}
+
+/* ---------- 2. ÜST KISIM (sayfa kayarken hep üstte kalan şerit) ---------- */
+html {
+    scroll-padding-top: 100px;    /* bağlantıyla kayınca başlık şeridin altında kalmasın */
+    scroll-behavior: smooth;      /* bağlantıya tıklayınca yumuşak kayar */
+}
+
+.site-ust-kisim {
+    position: sticky;             /* sayfa kayarken ekranın üstünde sabit kalır */
+    top: 0;
+    z-index: 30;                  /* diğer kutuların üstünde görünür */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px max(28px, calc((100% - 1180px) / 2 + 28px)); /* içerik 1180px'e ortalanır, şerit tam genişlikte kalır */
+    background: rgba(255, 255, 255, 0.45);            /* buzlu cam şerit */
+    border-bottom: 1px solid var(--cam-kenar);
+    box-shadow: 0 4px 18px rgba(18, 57, 107, 0.15);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.site-logo {
+    width: 58px;
+    height: auto;
+    margin-right: auto;           /* bağlantıları sağa iter */
+    mix-blend-mode: multiply;     /* logonun beyaz zemini arka planla karışır */
+}
+
+/* Sayfa başlığı (h1) ekranda görünmez ama ekran okuyucular için yerinde durur */
+.site-ust-kisim h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+/* Bağlantılar buzlu cam düğme gibi görünür */
+.site-ust-kisim a {
+    padding: 9px 20px;
+    color: var(--koyu-renk);
+    background: var(--cam-arka);
+    border: 1px solid var(--cam-kenar);
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(18, 57, 107, 0.15);
+    transition: background var(--gecis), color var(--gecis), transform var(--gecis), box-shadow var(--gecis);
+}
+
+.site-ust-kisim a:hover {
+    color: #fff;
+    background: var(--ana-renk);
+    transform: translateY(-2px);                      /* üzerine gelince yukarı kalkar */
+    box-shadow: 0 8px 18px rgba(18, 57, 107, 0.3);
+}
+
+.site-ust-kisim .giris-butonu.cikis-yap {
+    color: var(--hata-renk);                          /* giriş yapılmışsa "Çıkış Yap" kırmızımsı olur */
+}
+
+.site-ust-kisim .giris-butonu.cikis-yap:hover {
+    color: #fff;
+    background: var(--hata-renk);
+}
+
+/* ---------- 3. İÇERİK ALANI VE BUZLU CAM KARTLAR ---------- */
+main,
+.hakkimizda-bolumu,
+.site-alt-kisim {
+    max-width: 1180px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 28px;
+    padding-right: 28px;
+}
+
+main {
+    padding-top: 12px;
+}
+
+main > h2 {
+    margin-top: 0;
+    color: var(--koyu-renk);
+}
+
+/* Çerçeveli kutular (fieldset) buzlu cam kart gibi görünür */
+fieldset {
+    margin: 0 0 24px;
+    padding: 20px 24px 24px;
+    background: var(--cam-arka);
+    border: 1px solid var(--cam-kenar);
+    border-radius: 20px;
+    box-shadow: var(--cam-golge);
+    backdrop-filter: blur(12px);                      /* arkadaki rengi bulanıklaştırır (cam efekti) */
+    -webkit-backdrop-filter: blur(12px);
+    transition: box-shadow var(--gecis), transform var(--gecis);
+}
+
+fieldset:hover {
+    box-shadow: 0 14px 34px rgba(18, 57, 107, 0.26);
+}
+
+/* Başlık (legend) kenarlıktan çıkıp kartın içinde başlık olur */
+legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+    margin: 0 0 14px;
+}
+
+legend + * {
+    clear: both;
+}
+
+legend h2,
+legend h3 {
+    margin: 0;
+    color: var(--koyu-renk);
+    font-size: 1.3rem;
+}
+
+legend h3 {
+    font-size: 1.1rem;
+}
+
+.hakkimizda-bolumu {
+    margin-top: 8px;
+}
+
+.hakkimizda-bolumu p {
+    margin: 0 0 12px;
+}
+
+/* ---------- 4. FORMLAR ---------- */
+form p {
+    margin: 0 0 14px;
+}
+
+label {
+    display: inline-block;
+    margin-bottom: 4px;
+    font-weight: 600;
+    font-size: 0.93rem;
+    color: var(--koyu-renk);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    max-width: 480px;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--yazi-rengi);
+    background: #fff;
+    border: 1px solid var(--kenar-rengi);
+    border-radius: 8px;
+    transition: border-color var(--gecis), box-shadow var(--gecis);
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: var(--ana-renk);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--ana-renk);
+    box-shadow: 0 0 0 3px rgba(30, 90, 168, 0.2);   /* tıklanınca mavi halka */
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 6px;
+    vertical-align: middle;
+    accent-color: var(--ana-renk);
+}
+
+input[type="checkbox"] + label {
+    margin-bottom: 0;
+    font-weight: 500;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* ---------- 5. DÜĞMELER ---------- */
+button {
+    padding: 10px 20px;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--ana-renk);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background var(--gecis), transform var(--gecis), box-shadow var(--gecis);
+}
+
+button:hover {
+    background: var(--koyu-renk);
+    transform: translateY(-2px);                      /* üzerine gelince yukarı kalkar */
+    box-shadow: 0 6px 14px rgba(18, 57, 107, 0.28);
+}
+
+button:active {
+    transform: translateY(0);                         /* basınca yerine iner */
+    box-shadow: none;
+}
+
+/* "Vazgeç" düğmeleri: soluk, ikincil görünüm */
+#vazgec-butonu,
+#yanit-vazgec-butonu {
+    color: var(--ana-renk);
+    background: var(--acik-renk);
+}
+
+#vazgec-butonu:hover,
+#yanit-vazgec-butonu:hover {
+    color: #fff;
+}
+
+/* Silme düğmesi: kırmızı */
+.sil-butonu {
+    background: var(--hata-renk);
+}
+
+.sil-butonu:hover {
+    background: #962d22;
+}
+
+/* + Paylaşım Yap: sağ altta yüzen düğme */
+.yuzen-buton {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 20;
+    padding: 14px 24px;
+    font-size: 1rem;
+    border-radius: 999px;
+    box-shadow: 0 8px 22px rgba(18, 57, 107, 0.35);
+}
+
+/* ---------- 6. MESAJLAR (JavaScript ekler) ---------- */
+.basarili {
+    color: var(--basari-renk);
+    font-weight: 600;
+}
+
+.hata {
+    color: var(--hata-renk);
+    font-weight: 600;
+}
+
+/* ---------- 7. LİSTELER (ilanlar, sonuçlar) ---------- */
+#ilan-listesi,
+#sonuc-listesi {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#ilan-listesi li,
+#sonuc-listesi li {
+    margin: 0 0 12px;
+    padding: 14px 16px;
+    background: var(--acik-renk);
+    border-left: 5px solid var(--ana-renk);
+    border-radius: 10px;
+    transition: transform var(--gecis), box-shadow var(--gecis), background var(--gecis);
+}
+
+#ilan-listesi li:hover,
+#sonuc-listesi li:hover {
+    transform: translateX(6px);                       /* üzerine gelince sağa kayar */
+    background: #dfeaf8;
+    box-shadow: 0 4px 12px rgba(18, 57, 107, 0.12);
+}
+
+/* Aciliyete göre renkli kenar (JavaScript sınıfı ekler) */
+#ilan-listesi li.acil,
+#sonuc-listesi li.acil {
+    border-left-color: var(--uyari-renk);
+}
+
+#ilan-listesi li.cok-acil,
+#sonuc-listesi li.cok-acil {
+    border-left-color: var(--hata-renk);
+    background: #fdeeee;
+}
+
+#ilan-listesi li button,
+#sonuc-listesi li button {
+    margin-left: 10px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+}
+
+#sonuc-mesaji,
+#ilan-mesaji {
+    margin: 0 0 12px;
+    font-weight: 600;
+}
+
+/* ---------- 8. YANITLAR VE PAYLAŞIMLAR ---------- */
+.yanit-kutusu,
+.paylasim-kutusu {
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    border: 1px solid var(--kenar-rengi);
+    border-radius: 10px;
+    transition: background var(--gecis), box-shadow var(--gecis);
+}
+
+.yanit-kutusu:hover,
+.paylasim-kutusu:hover {
+    background: var(--acik-renk);
+    box-shadow: 0 4px 12px rgba(18, 57, 107, 0.1);
+}
+
+.yanit-kutusu p,
+.paylasim-kutusu p {
+    margin: 0 0 8px;
+}
+
+.yanit-kutusu hr,
+.paylasim-kutusu hr {
+    display: none;                                    /* kutu zaten çerçeveli, çizgiye gerek yok */
+}
+
+.paylasim-kutusu ul {
+    margin: 0 0 12px;
+    padding-left: 22px;
+    color: var(--soluk-yazi);
+}
+
+.yorum-kutusu {
+    max-width: 360px;
+    margin-right: 8px;
+    margin-bottom: 6px;
+}
+
+#yanit-formu,
+#paylasim-formu {
+    margin-bottom: 24px;
+}
+
+/* ---------- 9. ANA SAYFA ---------- */
+.ana-sayfa-duzeni {
+    display: grid;
+    grid-template-columns: 330px 1fr;                 /* solda fotoğraf kartı, sağda menü kartları */
+    gap: 0 24px;
+    align-items: stretch;
+}
+
+.hasta-hikayeleri fieldset {
+    height: calc(100% - 24px);
+}
+
+.hasta-hikayeleri legend {
+    text-align: center;
+}
+
+.hikaye-kaydirici {
+    text-align: center;
+}
+
+.hikaye-fotografi {
+    display: block;
+    width: 100%;
+    height: 300px;
+    margin: 0 auto 14px;
+    object-fit: cover;                                /* foto bozulmadan kutuya sığar */
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(18, 57, 107, 0.25);
+}
+
+/* Fotoğraf değişirken yumuşak belirme efekti (main.js sınıfı ekler) */
+.hikaye-fotografi.belirme {
+    animation: belirme 0.6s ease;
+}
+
+@keyframes belirme {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.hikaye-kaydirici button {
+    margin: 0 4px;
+}
+
+/* Menü tablosu: 2x2 buzlu cam kartlar */
+.kart-izgarasi {
+    display: flex;
+    height: calc(100% - 24px);
+}
+
+.kart-izgarasi table {
+    flex: 1;
+    border: none;
+    border-collapse: separate;                        /* kartlar arasında boşluk bırakmak için */
+    border-spacing: 16px;
+    margin: -16px;
+    width: calc(100% + 32px);
+}
+
+.kart-izgarasi td.kart {
+    width: 50%;
+    padding: 0;                                       /* boşluğu bağlantı verecek */
+    text-align: center;
+    background: var(--cam-arka);
+    border: 1px solid var(--cam-kenar);
+    border-radius: 20px;
+    box-shadow: var(--cam-golge);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform var(--gecis), box-shadow var(--gecis), background var(--gecis);
+}
+
+.kart-izgarasi td.kart a {
+    display: flex;                                    /* yazıyı kartın tam ortasına koyar */
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 150px;
+    padding: 20px 14px;
+    color: var(--koyu-renk);
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color var(--gecis);
+}
+
+.kart-izgarasi td.kart:hover {
+    background: rgba(30, 90, 168, 0.85);
+    transform: translateY(-6px);                      /* kart yukarı kalkar */
+    box-shadow: 0 16px 32px rgba(18, 57, 107, 0.35);
+}
+
+.kart-izgarasi td.kart:hover a {
+    color: #fff;
+}
+
+/* ---------- 10. ALT BİLGİ (mavi şerit) ---------- */
+.site-alt-kisim {
+    width: calc(100% - 56px);
+    max-width: 1124px;                                /* üstteki kartlarla aynı genişlikte olsun */
+    margin: 8px auto 90px;                            /* alt boşluk yüzen düğmenin altında kalmasın diye */
+    padding: 16px 20px;
+    text-align: center;
+    color: #fff;
+    font-size: 0.9rem;
+    background: linear-gradient(90deg, var(--ana-renk), var(--koyu-renk));
+    border-radius: 16px;
+    box-shadow: var(--cam-golge);
+}
+
+.site-alt-kisim img {
+    display: none;                                    /* alt bilgide logo gösterilmez */
+}
+
+.site-alt-kisim p {
+    margin: 2px 0;
+}
+
+/* ---------- 11. ORTA BOY EKRAN (tablet) ---------- */
+@media (max-width: 1000px) {
+    .ana-sayfa-duzeni {
+        grid-template-columns: 1fr;                   /* fotoğraf kartı ve menü alt alta */
+    }
+
+    .hasta-hikayeleri fieldset,
+    .kart-izgarasi {
+        height: auto;
+    }
+
+    .kart-izgarasi {
+        margin-bottom: 8px;
+    }
+}
+
+/* ---------- 12. TELEFON VE KÜÇÜK EKRAN ---------- */
+@media (max-width: 860px) {
+    .site-ust-kisim {
+        flex-wrap: wrap;
+        padding: 12px 14px;
+    }
+
+    .site-logo {
+        width: 56px;
+    }
+
+    .site-ust-kisim a {
+        padding: 8px 14px;
+    }
+
+    main,
+    .hakkimizda-bolumu {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .site-alt-kisim {
+        width: calc(100% - 28px);
+    }
+
+    fieldset {
+        padding: 16px;
+    }
+
+    .kart-izgarasi td.kart a {
+        min-height: 100px;
+        font-size: 0.95rem;
+    }
+
+    .yuzen-buton {
+        right: 14px;
+        bottom: 14px;
+    }
+}
+
+/* ---------- BİLDİRİM KUTUSU (JavaScript ekler) ---------- */
+.bildirim {
+    position: fixed;
+    top: 90px;                                        /* sabit üst şeridin altında */
+    right: 24px;
+    z-index: 50;
+    max-width: 320px;
+    padding: 14px 20px;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 12px;
+    box-shadow: 0 8px 22px rgba(18, 57, 107, 0.35);
+    animation: belirme 0.4s ease;                     /* mevcut belirme efektini kullanır */
+}
+
+.bildirim-basarili {
+    background: var(--basari-renk);
+}
+
+.bildirim-hata {
+    background: var(--hata-renk);
+}
+
+/* Animasyonu sevmeyenler için (işletim sistemi ayarı) geçişleri kapatır */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
